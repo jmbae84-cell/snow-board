@@ -1,0 +1,18 @@
+{
+  "name": "snow-board",
+  "version": "1.0.0",
+  "description": "Snow Board - 비 온 흙바닥을 함께 하얀 설원으로 바꾸는 3D 실시간 멀티플레이 웹 게임",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "express": "^4.21.2",
+    "three": "0.170.0",
+    "ws": "^8.18.0"
+  }
+}
