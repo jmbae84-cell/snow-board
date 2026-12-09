@@ -153,7 +153,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 @media (max-width:760px){
   #speed{left:calc(12px + env(safe-area-inset-left));bottom:auto;top:calc(200px + env(safe-area-inset-top));min-width:92px;padding:5px 10px 7px;text-align:left;border-radius:14px}
   #spdNum{font-size:24px}#speed span{font-size:9px}
-  #missions{left:calc(12px + env(safe-area-inset-left));top:auto;bottom:calc(130px + env(safe-area-inset-bottom));gap:4px}
+  #missions{left:calc(12px + env(safe-area-inset-left));top:auto;bottom:calc(152px + env(safe-area-inset-bottom));gap:4px}
   .ms{font-size:10px;padding:4px 8px;gap:5px}
   .ms i{min-width:22px}
   #rec{left:50%;transform:translateX(-50%);top:calc(84px + env(safe-area-inset-top));gap:7px;padding:5px 10px;font-size:10.5px;white-space:nowrap}
@@ -275,6 +275,10 @@ const N = 32, CELL = 2, HALF = 32, CELLS = N * N;
 const QS = new URLSearchParams(location.search);
 const isTouch = QS.has('touch') || matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
 const DBG_ANG = QS.has('a') ? parseFloat(QS.get('a')) : null;   // QA: 로비 카메라 각도 고정
+const DBG_THEME = QS.has('theme') ? parseInt(QS.get('theme'), 10) : null;  // QA: 테마 강제
+window.__errs = [];
+addEventListener('error', (e) => window.__errs.push(String((e && e.message) || e)));
+addEventListener('unhandledrejection', (e) => window.__errs.push('promise: ' + String(e && e.reason)));
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -408,6 +412,7 @@ function buildPal(p) {
 let themeIdx = 0;
 let CLEAR = buildPal(THEMES[0].p);
 function setTheme(i) {
+  if (DBG_THEME !== null) i = DBG_THEME;
   themeIdx = ((i | 0) % THEMES.length + THEMES.length) % THEMES.length;
   CLEAR = buildPal(THEMES[themeIdx].p);
 }
@@ -2112,7 +2117,7 @@ addEventListener('resize', resize);
 let last = performance.now(), T = 0, frames = 0, slowAcc = 0, firstFrame = true;
 me.y = G(me.x, me.z); me.lastG = me.y;
 buildPanel(); updateModeUI(); applyViewOffset(); updatePointScale();
-updateRec(); drawMissions(); setTheme(0);
+updateRec(); drawMissions(); setTheme(DBG_THEME === null ? 0 : DBG_THEME);
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, Math.max(0.0005, (now - last) / 1000)); last = now; T += dt;
@@ -2165,7 +2170,7 @@ window.__sb = () => ({
   state, camToRider: +camera.position.distanceTo(new THREE.Vector3(me.x, me.y + 1, me.z)).toFixed(2),
   cam: camera.position.toArray().map((v) => +v.toFixed(2)),
   me: [+me.x.toFixed(2), +me.y.toFixed(2), +me.z.toFixed(2)], spd: +me.speed.toFixed(2), fov: +camera.fov.toFixed(1),
-  vw: innerWidth, vh: innerHeight, dpr: devicePixelRatio, theme: themeIdx, crystals: PROG.crystals,
+  vw: innerWidth, vh: innerHeight, dpr: devicePixelRatio, theme: themeIdx, crystals: PROG.crystals, errs: window.__errs.slice(0, 5), errCount: window.__errs.length,
 });
 </script>
 </body>
