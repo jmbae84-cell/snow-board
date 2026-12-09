@@ -1099,28 +1099,28 @@ function getRiderGeo(o) {
     }
   }
   /* 고글 (이마에 올린 모습) */
-  P(HD, cyl(0.346, 0.346, 0.085, 18, true), '#23262e', 0, hy + 0.16, hz, 0, 0, 0, 1, 1, 1.02);
-  P(HD, box(0.47, 0.15, 0.11), '#191c23', 0, hy + 0.155, hz + 0.2, -0.2, 0, 0);
-  P(HD, box(0.425, 0.11, 0.065), gogC, 0, hy + 0.16, hz + 0.252, -0.2, 0, 0);
-  P(HD, box(0.16, 0.034, 0.03), '#ffffff', -0.1, hy + 0.195, hz + 0.288, -0.2, 0, 0);
+  P(HD, cyl(0.348, 0.348, 0.08, 18, true), '#23262e', 0, hy + 0.105, hz, 0, 0, 0, 1, 1, 1.02);
+  P(HD, box(0.46, 0.135, 0.11), '#191c23', 0, hy + 0.11, hz + 0.215, -0.16, 0, 0);
+  P(HD, box(0.415, 0.1, 0.07), gogC, 0, hy + 0.115, hz + 0.263, -0.16, 0, 0);
+  P(HD, box(0.17, 0.032, 0.03), '#ffffff', -0.098, hy + 0.143, hz + 0.298, -0.16, 0, 0);
   /* 모자 */
   if (o.h === 0) {
-    P(HD, new THREE.SphereGeometry(0.335, 16, 9, 0, Math.PI * 2, 0, Math.PI * 0.55), trim, 0, hy + 0.115, hz, 0, 0, 0, 1, 1.1, 1.02);
-    P(HD, new THREE.TorusGeometry(0.315, 0.05, 8, 18), trim, 0, hy + 0.155, hz, Math.PI / 2, 0, 0, 1, 1, 1.03);
-    P(HD, sph(0.075, 8, 6), trim, 0, hy + 0.47, hz - 0.02);
+    P(HD, new THREE.SphereGeometry(0.335, 16, 9, 0, Math.PI * 2, 0, Math.PI * 0.5), trim, 0, hy + 0.2, hz, 0, 0, 0, 1, 1.05, 1.02);
+    P(HD, new THREE.TorusGeometry(0.31, 0.048, 8, 18), trim, 0, hy + 0.2, hz, Math.PI / 2, 0, 0, 1, 1, 1.03);
+    P(HD, sph(0.075, 8, 6), trim, 0, hy + 0.5, hz - 0.02);
   } else if (o.h === 1) {
-    P(HD, new THREE.SphereGeometry(0.355, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.53), '#2b3038', 0, hy + 0.08, hz, 0, 0, 0, 1, 1.05, 1.04);
-    P(HD, box(0.07, 0.05, 0.52), gogC, 0, hy + 0.36, hz - 0.02, 0.06, 0, 0);
-    for (const s of [-1, 1]) P(HD, sph(0.1, 8, 6), '#2b3038', 0.31 * s, hy - 0.04, hz, 0, 0, 0, 0.55, 1, 1);
+    P(HD, new THREE.SphereGeometry(0.355, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), '#2b3038', 0, hy + 0.15, hz, 0, 0, 0, 1, 1.02, 1.04);
+    P(HD, box(0.07, 0.05, 0.52), gogC, 0, hy + 0.37, hz - 0.02, 0.06, 0, 0);
+    for (const s of [-1, 1]) P(HD, sph(0.1, 8, 6), '#2b3038', 0.31 * s, hy - 0.03, hz, 0, 0, 0, 0.55, 1, 1);
   } else {
-    P(HD, new THREE.SphereGeometry(0.355, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.64), '#8b5a3c', 0, hy + 0.09, hz - 0.01, 0, 0, 0, 1, 1.08, 1.08);
+    P(HD, new THREE.SphereGeometry(0.355, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), '#8b5a3c', 0, hy + 0.12, hz - 0.01, 0, 0, 0, 1, 1.06, 1.08);
     for (const s of [-1, 1]) {
-      P(HD, sph(0.11, 10, 8), '#8b5a3c', 0.22 * s, hy + 0.36, hz - 0.04);
-      P(HD, sph(0.058, 8, 6), '#f0c8a8', 0.23 * s, hy + 0.37, hz + 0.03, 0, 0, 0, 1, 1, 0.6);
+      P(HD, sph(0.11, 10, 8), '#8b5a3c', 0.22 * s, hy + 0.37, hz - 0.04);
+      P(HD, sph(0.058, 8, 6), '#f0c8a8', 0.23 * s, hy + 0.38, hz + 0.03, 0, 0, 0, 1, 1, 0.6);
     }
   }
 
-  if (isBoard) { xformParts(UB, 1.18, 0.12, 1.0); xformParts(HD, 0.22, 0.06, 1.62); }
+  if (isBoard) { xformParts(UB, 0.72, 0.12, 1.0); xformParts(HD, 0.14, 0.06, 1.62); }
   const geo = mergeParts(L.concat(UB, HD));
   geo.userData.neckZ = hz;
   riderGeoCache.set(key, geo);
