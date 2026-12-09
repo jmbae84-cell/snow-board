@@ -959,8 +959,15 @@ const lampBulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.22, 10, 8),
       P(L, new THREE.SphereGeometry(0.22, 8, 6), c.c, cx + s * (HW - 0.6), y + 5.05, z);
     }
     const tex = textTex(`🏁 ${c.n}`, 768, 168, c.c, '#101418', c.lv);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * (HW - 0.6), 3.6), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, fog: true }));
-    m.position.set(cx, y + 4.1, z); m.rotation.y = Math.PI; scene.add(m);
+    // 양면 모두 글자가 정방향으로 읽히도록 앞/뒤 판을 따로 세운다 (DoubleSide 는 뒤에서 글자가 뒤집혀 보임)
+    const geo = new THREE.PlaneGeometry(2 * (HW - 0.6), 3.6);
+    const mat = new THREE.MeshBasicMaterial({ map: tex, fog: true });
+    for (const dir of [-1, 1]) {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(cx, y + 4.1, z + dir * 0.03);
+      m.rotation.y = dir < 0 ? Math.PI : 0;   // -z(슬로프·출발선 쪽) / +z(로비·베이스 쪽)
+      scene.add(m);
+    }
   });
   // 정상 하차장
   const ty = getTerrainY(0, -150);
