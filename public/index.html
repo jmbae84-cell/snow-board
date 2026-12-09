@@ -27,32 +27,33 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 #title .tag{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:999px;font-size:12px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px)}
 .panel{position:fixed;z-index:20;background:rgba(13,17,25,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-#lobby{right:20px;top:20px;bottom:20px;width:390px;border-radius:24px;padding:22px 22px 18px;display:flex;flex-direction:column}
+#lobby{right:20px;top:20px;bottom:20px;width:390px;border-radius:24px;padding:18px 18px 14px;display:flex;flex-direction:column}
 #panelScroll{overflow-y:auto;flex:1;min-height:0;margin:0 -6px;padding:0 6px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 #lobby .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 #lobby .head b{font-size:18px}
 #closeWard{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:700;font-size:13px}
-.lbl{font-size:12px;opacity:.65;margin:10px 0 6px;display:flex;justify-content:space-between;letter-spacing:.02em}
+.lbl{font-size:12px;opacity:.65;margin:7px 0 5px;display:flex;justify-content:space-between;letter-spacing:.02em}
 .lbl i{font-style:normal;opacity:.9}
 #nick{width:100%;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);
   color:#fff;font:inherit;font-size:16px;outline:none;user-select:text;-webkit-user-select:text}
 #nick:focus{border-color:#bfe6ff}
 .equip{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.eq{padding:10px 10px;border-radius:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.08);text-align:left;transition:.15s}
-.eq b{display:block;font-size:15px;margin-bottom:3px}
-.eq span{font-size:11.5px;opacity:.7;line-height:1.35}
+.eq{padding:8px 9px;border-radius:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.08);text-align:left;transition:.15s}
+.eq b{display:block;font-size:14px;margin-bottom:2px}
+.eq span{font-size:11px;opacity:.7;line-height:1.3}
 .eq.on{background:rgba(191,230,255,.16);border-color:#bfe6ff}
-.row{display:flex;flex-wrap:wrap;gap:9px}
-.sw{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.25);transition:.15s;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.25);transition:.15s;flex:none}
 .sw.on{outline:3px solid #fff;outline-offset:2px;transform:scale(1.06)}
-.chip{padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;transition:.15s}
+.chip{padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;transition:.15s}
 .chip.on{background:#fff;color:#12161d}
 .chip .dot{width:12px;height:12px;border-radius:50%}
 .sw.lock,.chip.lock{opacity:.42;filter:grayscale(.45);position:relative}
-.sp{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.06);
-  border:1.5px solid rgba(255,255,255,.08);margin-bottom:6px;transition:.15s}
-.sp b{display:block;font-size:13.5px;margin-bottom:2px}
-.sp span{font-size:11px;opacity:.72;line-height:1.35}
+.sp{display:block;width:100%;text-align:left;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.06);
+  border:1.5px solid rgba(255,255,255,.08);margin-bottom:4px;transition:.15s}
+.sp b{display:block;font-size:12.5px;margin-bottom:1px}
+.sp span{font-size:10.5px;opacity:.72;line-height:1.3}
 .sp.owned{border-color:rgba(217,255,122,.55);background:rgba(217,255,122,.13)}
 #enter{margin-top:10px;width:100%;padding:15px;border-radius:18px;font-weight:900;font-size:18px;color:#0e141c;letter-spacing:.02em;
   background:linear-gradient(100deg,#d9ff7a,#bfe6ff);box-shadow:0 8px 30px rgba(191,230,255,.25)}
@@ -64,7 +65,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
   #title p{font-size:13px}
   #title .tag{display:none}
   #lobby{left:0;right:0;bottom:0;top:auto;width:auto;max-height:58vh;border-radius:24px 24px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
-  .sw{width:34px;height:34px}
+  .sw{width:32px;height:32px}
 }
 
 /* ---------- HUD ---------- */
@@ -2041,7 +2042,7 @@ function buildPanel() {
   }).join('');
   $('panelBody').innerHTML = `
     <div class="lbl">캐릭터 <i>나를 닮은 마스코트</i></div>
-    <div class="row">${CHARS.map((c, i) => chip('c', i, `${c.i} ${c.n}`)).join('')}</div>
+    <div class="row g4">${CHARS.map((c, i) => chip('c', i, `${c.i} ${c.n}`)).join('')}</div>
     <div class="lbl">장비</div>
     <div class="equip">${eqCard('board', '🏂', '넓은 폭 · 카빙 시 눈 덮는 범위 UP')}${eqCard('ski', '⛷️', '직선 속도 UP · 턴 반응 민첩')}</div>
     <div class="lbl">${outfit.e === 'ski' ? '스키 · 폴' : '데크'} 컬러 <i>${DECK[outfit.d].n}</i></div>
