@@ -76,46 +76,63 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;z-index:10;pointer-events:none}
 #hud button,#hud canvas{pointer-events:auto}
-#topbar{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);width:min(440px,52vw);text-align:center}
-#progLabel{font-size:13px;font-weight:700;letter-spacing:.02em;text-shadow:0 2px 8px rgba(0,0,0,.6);display:flex;justify-content:center;gap:8px;align-items:baseline}
-#progLabel b{font-size:20px;font-weight:900}
-#progBar{position:relative;margin-top:6px;height:12px;border-radius:99px;background:rgba(60,42,30,.7);overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+#topbar{position:absolute;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));
+  top:calc(10px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px}
+#topRow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pCount{padding:6px 10px;border-radius:999px;background:rgba(13,17,25,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);
+  font-size:12px;font-weight:800;line-height:1;letter-spacing:.02em;white-space:nowrap}
+#tr{display:flex;gap:7px}
+.ibtn{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(13,17,25,.55);backdrop-filter:blur(8px);
+  font-size:15px;line-height:1;border:1px solid rgba(255,255,255,.12)}
+#progRow{display:flex;align-items:center;gap:7px}
+#progTxt{font-size:11px;font-weight:700;opacity:.82;letter-spacing:.02em;text-shadow:0 2px 8px rgba(0,0,0,.6);white-space:nowrap}
+#progPct{font-size:15px;font-weight:900;letter-spacing:-.01em;text-shadow:0 2px 8px rgba(0,0,0,.6);white-space:nowrap}
+#progBar{position:relative;flex:1;height:7px;border-radius:99px;background:rgba(13,17,25,.5);overflow:hidden;border:1px solid rgba(255,255,255,.16)}
 #progBar i{position:absolute;top:0;bottom:0;transition:width .3s}
 #progA{left:0;background:linear-gradient(90deg,#e8f6ff,#ffffff)}
 #progB{right:0;background:#ff8a7a}
-#timer{margin-top:5px;font-size:12px;font-weight:700;opacity:.9;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-#tl{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:7px;align-items:flex-start}
-.pill{padding:7px 11px;border-radius:999px;background:rgba(13,17,25,.6);backdrop-filter:blur(8px);font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.1)}
-#mini{width:120px;height:120px;border-radius:50%;background:rgba(13,17,25,.5);border:1px solid rgba(255,255,255,.15)}
-#tr{position:absolute;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));display:flex;gap:8px}
-.ibtn{padding:10px 14px;border-radius:14px;background:rgba(13,17,25,.62);backdrop-filter:blur(8px);font-weight:800;font-size:14px;border:1px solid rgba(255,255,255,.12)}
-#bottom{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,46vw);text-align:center}
-#combo{font-weight:900;font-size:22px;height:28px;text-shadow:0 3px 12px rgba(0,0,0,.6);transition:transform .1s}
-#boost{position:relative;height:16px;border-radius:99px;background:rgba(13,17,25,.6);border:1px solid rgba(255,255,255,.18);overflow:hidden}
+#timer{font-size:10.5px;font-weight:700;opacity:.75;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#tl{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(96px + env(safe-area-inset-top));
+  display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#mini{width:96px;height:96px;border-radius:50%;background:rgba(13,17,25,.42);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 8px 22px rgba(0,0,0,.28)}
+#bottom{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));
+  width:min(280px,30vw);text-align:right}
+#combo{font-weight:900;font-size:17px;height:21px;letter-spacing:.01em;text-shadow:0 3px 12px rgba(0,0,0,.6);transition:transform .1s}
+#boost{position:relative;height:13px;border-radius:99px;background:rgba(13,17,25,.6);border:1px solid rgba(255,255,255,.18);overflow:hidden}
 #boostFill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#7fd3ff,#e9fbff,#d9ff7a)}
-#boostTxt{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;line-height:1;color:#0e141c;text-shadow:0 0 5px rgba(255,255,255,.95),0 0 10px rgba(255,255,255,.65)}
+#boostTxt{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;
+  letter-spacing:.08em;line-height:1;color:#0e141c;text-shadow:0 0 5px rgba(255,255,255,.95),0 0 10px rgba(255,255,255,.65)}
 #boost.ready{box-shadow:0 0 18px #bfe6ff;animation:pulse .6s infinite alternate}
 @keyframes pulse{to{box-shadow:0 0 30px #d9ff7a}}
-#trick{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);text-align:center;font-weight:900;opacity:0;transition:opacity .2s}
-#trick b{display:block;font-size:44px;letter-spacing:.02em;background:linear-gradient(90deg,#fff,#bfe6ff,#d9ff7a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
-#trick span{font-size:15px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+#trick{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);width:max-content;max-width:88vw;text-align:center;font-weight:900;opacity:0;transition:opacity .2s}
+#trick b{display:block;font-size:32px;letter-spacing:.02em;background:linear-gradient(90deg,#fff,#bfe6ff,#d9ff7a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
+#trick span{font-size:13px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 #trick.show{opacity:1;animation:pop .35s ease-out}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(.6)}to{transform:translate(-50%,-50%) scale(1)}}
-#toasts{position:absolute;left:50%;top:calc(92px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center}
-.toast{padding:8px 14px;border-radius:999px;background:rgba(13,17,25,.72);backdrop-filter:blur(8px);font-size:13px;font-weight:700;white-space:nowrap;animation:tin .25s ease-out}
+#toasts{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);display:flex;justify-content:center;
+  max-width:min(440px,calc(100vw - 28px));pointer-events:none}
+.toast{padding:7px 13px;border-radius:999px;background:rgba(13,17,25,.78);backdrop-filter:blur(8px);font-size:12.5px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;animation:tin .22s ease-out;box-shadow:0 6px 18px rgba(0,0,0,.22)}
 @keyframes tin{from{opacity:0;transform:translateY(-8px)}}
 @media (max-width:760px){
-  #topbar{width:min(340px,80vw);top:calc(56px + env(safe-area-inset-top))}
-  #toasts{top:calc(256px + env(safe-area-inset-top))}
-  #tl{flex-direction:row;flex-wrap:wrap;max-width:58vw;gap:6px}
-  #mini{position:absolute;left:0;top:96px}
-  #progLabel{font-size:11px}#progLabel b{font-size:16px}
-  #mini{width:84px;height:84px}
-  .pill{padding:6px 9px;font-size:11.5px}
-  .ibtn{padding:8px 11px;font-size:13px}
-  #bottom{left:auto;transform:none;right:calc(16px + env(safe-area-inset-right));bottom:calc(136px + env(safe-area-inset-bottom));width:170px}
-  #combo{font-size:18px;height:24px}
-  #trick b{font-size:32px}
+  #topbar{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));gap:5px}
+  #pCount{font-size:11.5px;padding:5px 9px}
+  .ibtn{width:31px;height:31px;border-radius:10px;font-size:14px}
+  #progTxt{font-size:10px}
+  #progPct{font-size:13.5px}
+  #progBar{height:6px}
+  #timer{display:none}
+  #tl{top:calc(88px + env(safe-area-inset-top));gap:5px}
+  #mini{width:64px;height:64px}
+  #bottom{right:calc(14px + env(safe-area-inset-right));bottom:calc(120px + env(safe-area-inset-bottom));width:162px}
+  #combo{font-size:15px;height:19px}
+  #boost{height:12px}
+  #boostTxt{font-size:8.5px;letter-spacing:.05em}
+  #trick{top:20%}
+  #trick b{font-size:27px}
+  #trick span{font-size:11.5px}
+  .toast{font-size:11.5px;padding:6px 11px}
 }
 
 /* ---------- 터치 조작 (좌/우 분할 조향 패드) ---------- */
@@ -139,17 +156,18 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 .tbtn:active,.tbtn.down{transform:scale(.92);filter:brightness(1.1)}
 
 /* ---------- 속도계 · 미션 · 누적 기록 ---------- */
-#speed{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:12;
+#speed{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:12;
   min-width:126px;padding:7px 14px 9px;border-radius:18px;background:rgba(13,17,25,.55);backdrop-filter:blur(10px);
   border:1px solid rgba(255,255,255,.12);text-align:right;line-height:1}
 #spdNum{font-size:38px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #speed span{font-size:10.5px;font-weight:800;opacity:.62;letter-spacing:.1em;margin-left:3px}
 #spdBar{margin-top:6px;height:4px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
 #spdBar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7fd3ff,#d9ff7a 72%,#ffd84a)}
-#missions{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(252px + env(safe-area-inset-top));z-index:12;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+#missionBox{display:flex;flex-direction:column;gap:5px;align-items:flex-start;margin:2px 0 4px}
 .ms{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
-  background:rgba(13,17,25,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);transition:.2s}
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:.2s}
 .ms i{font-style:normal;font-weight:900;color:#bfe6ff;font-variant-numeric:tabular-nums;min-width:26px}
+.ms b{font-size:10px;opacity:.6;font-weight:700}
 .ms.done{background:rgba(217,255,122,.24);border-color:rgba(217,255,122,.75)}
 .ms.done i{color:#d9ff7a}
 #rec{position:fixed;z-index:14;left:32px;top:174px;display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:16px;
@@ -157,9 +175,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 #rec .k{font-weight:600;opacity:.6;font-size:11px;margin-right:3px}
 #rec .cr{color:#bfe6ff}
 @media (max-width:760px){
-  #speed{left:calc(12px + env(safe-area-inset-left));bottom:auto;top:calc(200px + env(safe-area-inset-top));min-width:92px;padding:5px 10px 7px;text-align:left;border-radius:14px}
-  #spdNum{font-size:24px}#speed span{font-size:9px}
-  #missions{left:calc(12px + env(safe-area-inset-left));top:auto;bottom:calc(152px + env(safe-area-inset-bottom));gap:4px}
+  #speed{position:relative;left:auto;bottom:auto;min-width:0;padding:4px 8px 5px;text-align:left;border-radius:11px}
+  #spdNum{font-size:19px}#speed span{font-size:8px}
+  #spdBar{margin-top:3px;height:3px}
   .ms{font-size:10px;padding:4px 8px;gap:5px}
   .ms i{min-width:22px}
   #rec{left:50%;transform:translateX(-50%);top:calc(84px + env(safe-area-inset-top));gap:7px;padding:5px 10px;font-size:10.5px;white-space:nowrap}
@@ -216,32 +234,29 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 
 <div id="hud" class="hidden">
   <div id="topbar">
-    <div id="progLabel"><span id="progTxt">설원 완성도</span><b id="progPct">0%</b></div>
-    <div id="progBar"><i id="progA" style="width:0"></i><i id="progB" style="width:0"></i></div>
-    <div id="timer"></div>
+    <div id="topRow">
+      <div id="pCount">👥 1</div>
+      <div id="tr">
+        <button class="ibtn" id="btnSound" title="사운드">🔊</button>
+        <button class="ibtn" id="btnWard" title="옷장 · 메뉴">👕</button>
+      </div>
+    </div>
+    <div id="progRow">
+      <span id="progTxt">설원 완성도</span><b id="progPct">0%</b>
+      <div id="progBar"><i id="progA" style="width:0"></i><i id="progB" style="width:0"></i></div>
+      <div id="timer"></div>
+    </div>
+    <div id="toasts"></div>
   </div>
   <div id="tl">
-    <div class="pill" id="pCount">👥 1</div>
-    <button class="pill" id="btnMode">협동 모드</button>
-    <button class="pill" id="btnAI">🤖 AI ON</button>
     <canvas id="mini" width="168" height="168"></canvas>
-  </div>
-  <div id="tr">
-    <button class="ibtn" id="btnSound">🔊</button>
-    <button class="ibtn" id="btnWard">👕 옷장</button>
+    <div id="speed"><b id="spdNum">0</b><span>KM/H</span><div id="spdBar"><i id="spdFill"></i></div></div>
   </div>
   <div id="bottom">
     <div id="combo"></div>
     <div id="boost"><i id="boostFill"></i><span id="boostTxt">파우더 부스트</span></div>
   </div>
-  <div id="speed"><b id="spdNum">0</b><span>KM/H</span><div id="spdBar"><i id="spdFill"></i></div></div>
-  <div id="missions">
-    <div class="ms" data-m="0"><i>0/3</i><span>🏔 점프 트릭</span></div>
-    <div class="ms" data-m="1"><i>0/30</i><span>🎿 카빙 30칸</span></div>
-    <div class="ms" data-m="2"><i>0/1</i><span>❄ 설원 완주</span></div>
-  </div>
   <div id="trick"><b></b><span></span></div>
-  <div id="toasts"></div>
 </div>
 
 <div id="touch" class="hidden">
@@ -1862,12 +1877,12 @@ function addCrystals(n) {
   PROG.crystals += n; saveProg(); updateRec();
 }
 function drawMissions() {
-  const els = document.querySelectorAll('.ms');
-  for (let i = 0; i < els.length; i++) {
-    const m = MISSIONS[i]; if (!m) continue;
+  const box = $('missionBox'); if (!box) return;
+  for (const m of MISSIONS) {
+    const el = box.querySelector(`[data-m="${m.id}"]`); if (!el) continue;
     const v = Math.min(mission[m.id], m.goal);
-    els[i].querySelector('i').textContent = `${v}/${m.goal}`;
-    els[i].classList.toggle('done', v >= m.goal);
+    el.querySelector('i').textContent = `${v}/${m.goal}`;
+    el.classList.toggle('done', v >= m.goal);
   }
 }
 function resetMissions() { mission = { trick: 0, carve: 0, finish: 0 }; drawMissions(); }
@@ -1901,10 +1916,25 @@ function unlockItem(k) {
 /* =========================================================
    17. HUD / UI
    ========================================================= */
+/* 토스트는 한 번에 1줄만: 큐에 쌓아 하나씩 교체 */
+const toastQ = []; let toastBusy = false;
 function toast(msg) {
-  const box = $('toasts'); const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
-  box.appendChild(el); while (box.children.length > 3) box.firstChild.remove();
-  setTimeout(() => { el.style.transition = 'opacity .4s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 450); }, 2600);
+  if (!msg) return;
+  if (toastQ.length > 4) toastQ.shift();
+  toastQ.push(msg);
+  pumpToast();
+}
+function pumpToast() {
+  if (toastBusy) return;
+  const box = $('toasts'); if (!box) return;
+  const msg = toastQ.shift(); if (!msg) return;
+  toastBusy = true;
+  const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
+  box.replaceChildren(el);
+  setTimeout(() => {
+    el.style.transition = 'opacity .3s'; el.style.opacity = '0';
+    setTimeout(() => { el.remove(); toastBusy = false; pumpToast(); }, 320);
+  }, 2100);
 }
 let trickT = 0;
 function showTrick(a, b) {
@@ -1912,8 +1942,9 @@ function showTrick(a, b) {
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); trickT = 1.6;
 }
 function updateModeUI() {
-  $('btnMode').textContent = mode === 'team' ? '⚔️ 팀전 모드' : '🤝 협동 모드';
-  $('btnAI').textContent = aiOn ? '🤖 AI ON' : '🤖 AI OFF';
+  const mb = document.querySelector('[data-mode]'), ab = document.querySelector('[data-ai]');
+  if (mb) { mb.textContent = mode === 'team' ? '⚔️ 팀전 모드' : '🤝 협동 모드'; mb.classList.toggle('on', mode === 'team'); }
+  if (ab) { ab.textContent = aiOn ? '🤖 AI ON' : '🤖 AI OFF'; ab.classList.toggle('on', aiOn); }
   $('progB').style.display = mode === 'team' ? '' : 'none';
   $('progA').style.background = mode === 'team' ? TEAM[0].c : '';
   $('progB').style.background = TEAM[1].c;
@@ -1930,12 +1961,11 @@ function drawMini() {
     d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
   }
   offCtx.putImageData(offImg, 0, 0);
-  const W = mini.width, S = W / 80;
+  const W = mini.width, VIEW = 42, S = W / VIEW;
   mctx.setTransform(1, 0, 0, 1, 0, 0); mctx.clearRect(0, 0, W, W);
   mctx.save(); mctx.beginPath(); mctx.arc(W / 2, W / 2, W / 2 - 1, 0, 7); mctx.clip();
   mctx.translate(W / 2, W / 2); mctx.rotate(cam.yaw); mctx.scale(S, S); mctx.translate(me.x, me.z);
-  mctx.imageSmoothingEnabled = false; mctx.drawImage(offCv, -32, -32, 64, 64);
-  mctx.strokeStyle = 'rgba(255,255,255,.25)'; mctx.lineWidth = 0.6; mctx.strokeRect(-32, -32, 64, 64);
+  mctx.imageSmoothingEnabled = false; mctx.drawImage(offCv, me.x - VIEW / 2, me.z - VIEW / 2, VIEW, VIEW);
   for (const L of LM) { mctx.fillStyle = L.active ? '#ffe27a' : '#6a5a4a'; mctx.fillRect(-L.x - 0.9, -L.z - 0.9, 1.8, 1.8); }
   for (const r of remotes.values()) { mctx.fillStyle = mode === 'team' ? TEAM[r.info.team || 0].c : (r.info.bot ? '#9fb3c8' : '#7fd3ff'); mctx.beginPath(); mctx.arc(-r.st.x, -r.st.z, 1.5, 0, 7); mctx.fill(); }
   mctx.restore();
@@ -1962,11 +1992,12 @@ function hudUpdate(dt, now) {
     $('progPct').textContent = '';
     $('progA').style.width = (cntA / CELLS * 100) + '%'; $('progB').style.width = (cntB / CELLS * 100) + '%';
     const rem = roundEndAt ? Math.max(0, roundEndAt - now) / 1000 : 0;
-    $('timer').textContent = `내 팀 ${TEAM[myTeam].n} · ⏱ ${Math.floor(rem / 60)}:${String(Math.floor(rem % 60)).padStart(2, '0')}`;
+    const clock = `${Math.floor(rem / 60)}:${String(Math.floor(rem % 60)).padStart(2, '0')}`;
+    $('timer').textContent = isTouch ? `⏱ ${clock}` : `내 팀 ${TEAM[myTeam].n} · ⏱ ${clock}`;
   } else {
     $('progTxt').textContent = '설원 완성도'; $('progPct').textContent = (pct >= 100 ? 100 : pct.toFixed(1)) + '%';
     $('progA').style.width = (coverage * 100) + '%';
-    $('timer').textContent = coverage >= 0.9 && coverage < 1 ? `남은 흙 ${CELLS - cntA - cntB}칸 · 노란 화살표를 따라가세요` : '';
+    $('timer').textContent = !isTouch && coverage >= 0.9 && coverage < 1 ? `남은 흙 ${CELLS - cntA - cntB}칸 · 노란 화살표를 따라가세요` : '';
   }
   $('pCount').textContent = `👥 ${remotes.size + 1}`;
   const cb = $('combo'); cb.textContent = me.combo >= 3 ? `콤보 ×${me.combo}` : '';
@@ -2046,7 +2077,16 @@ function buildPanel() {
     const owned = hasItem(it.k), on = outfit[it.f] === it.v;
     return `<button class="sp2 ${owned ? 'owned' : ''} ${on ? 'on' : ''}" data-buy="${it.k}" title="${it.n}">${it.ico}<br>${it.s}<i>${owned ? (on ? '착용 중' : '해금됨') : '❄ ' + it.c}</i></button>`;
   }).join('') + `</div>`;
+  const modeHtml = `<div class="lbl">함께 하기 <i>${mode === 'team' ? '팀전(땅따먹기)' : '협동'}</i></div>
+    <div class="row"><button class="chip ${mode === 'team' ? 'on' : ''}" data-mode>${mode === 'team' ? '⚔️ 팀전 모드' : '🤝 협동 모드'}</button>
+    <button class="chip ${aiOn ? 'on' : ''}" data-ai>${aiOn ? '🤖 AI ON' : '🤖 AI OFF'}</button></div>`;
+  const missionHtml = `<div class="lbl">오늘의 미션 <i>달성하면 눈결정</i></div><div id="missionBox">` + MISSIONS.map((m) => {
+    const v = Math.min(mission[m.id], m.goal);
+    return `<div class="ms ${v >= m.goal ? 'done' : ''}" data-m="${m.id}"><i>${v}/${m.goal}</i><span>${m.label}</span><b>+${m.reward}</b></div>`;
+  }).join('') + `</div>`;
   $('panelBody').innerHTML = `
+    ${modeHtml}
+    ${missionHtml}
     <div class="lbl">캐릭터 <i>나를 닮은 마스코트</i></div>
     <div class="row g4">${CHARS.map((c, i) => chip('c', i, `${c.i} ${c.n}`)).join('')}</div>
     <div class="lbl">장비</div>
@@ -2066,8 +2106,11 @@ function buildPanel() {
     <div class="lbl">스페셜 <i>❄ 눈결정 ${PROG.crystals}</i></div>
     ${storeHtml}
     <div class="hint" style="margin-top:6px">달려서 눈을 덮고 트릭을 성공하면 눈결정이 쌓여요</div>`;
+  drawMissions();
 }
 $('panelBody').addEventListener('click', (e) => {
+  if (e.target.closest('[data-mode]')) { send({ t: 'mode', m: mode === 'team' ? 'coop' : 'team' }); sfx.init(); return; }
+  if (e.target.closest('[data-ai]')) { send({ t: 'ai', on: !aiOn }); sfx.init(); return; }
   const buy = e.target.closest('[data-buy]');
   if (buy) { sfx.init(); unlockItem(buy.dataset.buy); return; }
   const b = e.target.closest('[data-k]'); if (!b) return;
@@ -2104,8 +2147,6 @@ $('nick').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preven
 $('enter').addEventListener('click', enterGame);
 $('closeWard').addEventListener('click', () => openWardrobe(false));
 $('btnWard').addEventListener('click', () => openWardrobe($('lobby').classList.contains('hidden')));
-$('btnMode').addEventListener('click', () => send({ t: 'mode', m: mode === 'team' ? 'coop' : 'team' }));
-$('btnAI').addEventListener('click', () => send({ t: 'ai', on: !aiOn }));
 $('btnSound').addEventListener('click', () => { sfx.init(); $('btnSound').textContent = sfx.toggle() ? '🔊' : '🔇'; });
 $('btnSound').textContent = sfx.on ? '🔊' : '🔇';
 function enterGame() {
