@@ -54,6 +54,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
   border:1.5px solid rgba(255,255,255,.08);margin-bottom:4px;transition:.15s}
 .sp b{display:block;font-size:12.5px;margin-bottom:1px}
 .sp span{font-size:10.5px;opacity:.72;line-height:1.3}
+.sp2{flex:1 1 0;min-width:0;padding:7px 4px;border-radius:12px;background:rgba(255,255,255,.06);
+  border:1.5px solid rgba(255,255,255,.08);font-size:11px;font-weight:700;line-height:1.25;text-align:center;transition:.15s}
+.sp2 i{display:block;font-style:normal;font-size:10px;opacity:.72;font-weight:600;margin-top:3px}
+.sp2.owned{border-color:rgba(217,255,122,.55);background:rgba(217,255,122,.13)}
+.sp2.on{outline:2px solid #d9ff7a;outline-offset:1px}
 .sp.owned{border-color:rgba(217,255,122,.55);background:rgba(217,255,122,.13)}
 #enter{margin-top:10px;width:100%;padding:15px;border-radius:18px;font-weight:900;font-size:18px;color:#0e141c;letter-spacing:.02em;
   background:linear-gradient(100deg,#d9ff7a,#bfe6ff);box-shadow:0 8px 30px rgba(191,230,255,.25)}
@@ -333,9 +338,9 @@ const TEAM = [
 
 /* 스페셜 아이템 (눈결정으로 해금) */
 const STORE = [
-  { k: 'd4', n: '골드 크롬 데크', c: 120, ico: '🏂', f: 'd', v: 4 },
-  { k: 's6', n: '사이버 네온 슈트', c: 260, ico: '🧥', f: 's', v: 6 },
-  { k: 't1', n: '무지개 눈 트랙', c: 420, ico: '🌈', f: 't', v: 1 },
+  { k: 'd4', n: '골드 크롬 데크', s: '골드 데크', c: 120, ico: '🏂', f: 'd', v: 4 },
+  { k: 's6', n: '사이버 네온 슈트', s: '네온 슈트', c: 260, ico: '🧥', f: 's', v: 6 },
+  { k: 't1', n: '무지개 눈 트랙', s: '무지개 트랙', c: 420, ico: '🌈', f: 't', v: 1 },
 ];
 
 /* 누적 기록 (localStorage) */
@@ -2036,10 +2041,10 @@ function buildPanel() {
   const eqCard = (k, icon, desc) => `<button class="eq ${outfit.e === k ? 'on' : ''}" data-k="e" data-v="${k}"><b>${icon} ${EQUIP[k].n}</b><span>${desc}</span></button>`;
   const sw = (k, i, bg, title, sp) => `<button class="sw ${outfit[k] === i ? 'on' : ''} ${sp && !hasItem(sp) ? 'lock' : ''}" data-k="${k}" data-v="${i}" title="${title}" style="background:${bg}"></button>`;
   const chip = (k, i, inner, sp) => `<button class="chip ${outfit[k] === i ? 'on' : ''} ${sp && !hasItem(sp) ? 'lock' : ''}" data-k="${k}" data-v="${i}">${inner}</button>`;
-  const storeHtml = STORE.map((it) => {
+  const storeHtml = `<div class="row">` + STORE.map((it) => {
     const owned = hasItem(it.k), on = outfit[it.f] === it.v;
-    return `<button class="sp ${owned ? 'owned' : ''}" data-buy="${it.k}"><b>${it.ico} ${it.n}${on ? ' · 착용 중' : ''}</b><span>${owned ? '해금됨 · 눌러서 바로 착용' : `❄ 눈결정 ${it.c}개 (보유 ${PROG.crystals})`}</span></button>`;
-  }).join('');
+    return `<button class="sp2 ${owned ? 'owned' : ''} ${on ? 'on' : ''}" data-buy="${it.k}" title="${it.n}">${it.ico}<br>${it.s}<i>${owned ? (on ? '착용 중' : '해금됨') : '❄ ' + it.c}</i></button>`;
+  }).join('') + `</div>`;
   $('panelBody').innerHTML = `
     <div class="lbl">캐릭터 <i>나를 닮은 마스코트</i></div>
     <div class="row g4">${CHARS.map((c, i) => chip('c', i, `${c.i} ${c.n}`)).join('')}</div>
@@ -2059,7 +2064,7 @@ function buildPanel() {
     <div class="row">${TRAIL.map((t, i) => chip('t', i, t.ico ? `${t.ico} ${t.n}` : '기본', t.sp)).join('')}</div>
     <div class="lbl">스페셜 <i>❄ 눈결정 ${PROG.crystals}</i></div>
     ${storeHtml}
-    <div class="hint" style="margin-top:8px">달려서 눈을 덮고 트릭을 성공하면 눈결정이 쌓여요</div>`;
+    <div class="hint" style="margin-top:6px">달려서 눈을 덮고 트릭을 성공하면 눈결정이 쌓여요</div>`;
 }
 $('panelBody').addEventListener('click', (e) => {
   const buy = e.target.closest('[data-buy]');
