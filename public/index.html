@@ -1083,6 +1083,14 @@ function getRiderGeo(o) {
   P(UB, sph(0.105, 9, 7), gloveC, -0.68, 1.18, -0.21);
   P(UB, cyl(0.1, 0.1, 0.06, 10), trim, 0.585, 1.095, 0.256, 0.4, 0, -0.5);
   P(UB, cyl(0.1, 0.1, 0.06, 10), trim, -0.645, 1.205, -0.2, 0.3, 0, 0.5);
+  if (!isBoard) {
+    // 스키 폴 (양손에서 설면으로)
+    for (const s of [-1, 1]) {
+      limb(UB, [0.62 * s, 1.02, 0.26], [0.74 * s, 0.06, 0.66], 0.018, deckC);
+      P(UB, sph(0.055, 8, 6), '#202226', 0.74 * s, 0.08, 0.65, 0, 0, 0, 1, 0.35, 1);
+      P(UB, cyl(0.028, 0.028, 0.1, 8), '#2a2d34', 0.625 * s, 1.0, 0.265, 0.4, 0, 0.16 * s);
+    }
+  }
 
   /* ---------- 마스코트 머리 ---------- */
   const hy = 1.73, hz = 0.03;
@@ -1137,6 +1145,7 @@ function getRiderGeo(o) {
   }
 
   if (isBoard) { xformParts(UB, 0.72, 0.12, 1.0); xformParts(HD, 0.14, 0.06, 1.62); }
+  else { xformParts(UB, 0, 0.26, 1.0); xformParts(HD, 0, 0.08, 1.62); }
   const geo = mergeParts(L.concat(UB, HD));
   geo.userData.neckZ = hz;
   riderGeoCache.set(key, geo);
