@@ -156,7 +156,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
   #missions{left:calc(12px + env(safe-area-inset-left));top:auto;bottom:calc(118px + env(safe-area-inset-bottom));gap:4px}
   .ms{font-size:10px;padding:4px 8px;gap:5px}
   .ms i{min-width:22px}
-  #rec{left:50%;transform:translateX(-50%);top:calc(98px + env(safe-area-inset-top));gap:8px;padding:6px 11px;font-size:11px;white-space:nowrap}
+  #rec{left:50%;transform:translateX(-50%);top:calc(84px + env(safe-area-inset-top));gap:7px;padding:5px 10px;font-size:10.5px;white-space:nowrap}
+  #rec .k{font-size:9.5px}
 }
 
 /* ---------- 세리머니 ---------- */
@@ -1654,6 +1655,7 @@ function onMsg(m) {
       for (const p of m.players) { if (p.id === myId) myTeam = p.team; else addRemote(p); }
       roundEndAt = m.rem ? now + m.rem : 0;
       resetStats(); spawnMe();
+      camSnap();
       updateModeUI();
       toast(mode === 'team' ? `팀전 진행 중 · 내 팀: ${TEAM[myTeam].n}` : '협동 모드 · 다 같이 100% 눈 덮기!');
       break;
@@ -1762,19 +1764,19 @@ const _tv = new THREE.Vector3(), _lv = new THREE.Vector3();
 function updateCamera(dt, t) {
   if (state === 'lobby') {
     const ang = me.yaw + (DBG_ANG === null ? 0.75 : DBG_ANG) + Math.sin(t * 0.13) * 0.16;
-    const d = innerWidth > 760 ? 7.6 : 6.4;
+    const d = innerWidth > 760 ? 7.6 : 8.2;
     _tv.set(me.x + Math.sin(ang) * d, 0, me.z + Math.cos(ang) * d);
     _tv.y = Math.max(G(_tv.x, _tv.z) + 1.15, me.y + 1.25);
-    cam.pos.lerp(_tv, 1 - Math.exp(-dt * 4.5));
+    cam.pos.lerp(_tv, 1 - Math.exp(-dt * 6.5));
     _lv.set(me.x, me.y + 1.0, me.z);
-    cam.look.lerp(_lv, 1 - Math.exp(-dt * 6));
+    cam.look.lerp(_lv, 1 - Math.exp(-dt * 8));
   } else {
     cam.yaw += wrapA(me.yaw - cam.yaw) * (1 - Math.exp(-dt * 3.8));
-    const dist = 6.0 + me.speed * 0.055, hgt = 1.72 + me.speed * 0.012;
+    const dist = 6.3 + me.speed * 0.055, hgt = 1.68 + me.speed * 0.012;
     _tv.set(me.x - Math.sin(cam.yaw) * dist, 0, me.z - Math.cos(cam.yaw) * dist);
     _tv.y = Math.max(me.y + hgt, G(_tv.x, _tv.z) + 1.0);
     cam.pos.lerp(_tv, 1 - Math.exp(-dt * 7));
-    _lv.set(me.x + Math.sin(cam.yaw) * 8, me.y + 2.2 + me.speed * 0.02, me.z + Math.cos(cam.yaw) * 8);
+    _lv.set(me.x + Math.sin(cam.yaw) * 9, me.y + 2.5 + me.speed * 0.02, me.z + Math.cos(cam.yaw) * 9);
     cam.look.lerp(_lv, 1 - Math.exp(-dt * 11));
   }
   camera.position.copy(cam.pos);
@@ -1789,11 +1791,17 @@ function updateCamera(dt, t) {
   rainU.uCam.value.copy(camera.position); snowU.uCam.value.copy(camera.position);
   sky.position.copy(camera.position);
 }
+function camSnap() {
+  cam.yaw = me.yaw;
+  const dist = 6.3;
+  cam.pos.set(me.x - Math.sin(cam.yaw) * dist, me.y + 1.7, me.z - Math.cos(cam.yaw) * dist);
+  cam.look.set(me.x + Math.sin(cam.yaw) * 9, me.y + 2.5, me.z + Math.cos(cam.yaw) * 9);
+}
 function applyViewOffset() {
   const w = innerWidth, h = innerHeight;
   if (state === 'lobby') {
     if (w > 760) camera.setViewOffset(w, h, Math.round(w * 0.17), 0, w, h);
-    else camera.setViewOffset(w, h, 0, Math.round(h * 0.2), w, h);
+    else camera.setViewOffset(w, h, 0, Math.round(h * 0.21), w, h);
   } else camera.clearViewOffset();
   camera.updateProjectionMatrix();
 }
@@ -2080,6 +2088,7 @@ function enterGame() {
   for (let i = 0; i < CELLS; i++) grid[i] = 0; gridDirty = true; maskAnimating = true; clearTrails();
   for (const L of LM) L.active = false;
   resetStats(); spawnMe(); updateModeUI();
+  camSnap();
   if (ws && ws.readyState === 1) sendJoin(); else if (!ws || ws.readyState > 1) connect();
 }
 document.addEventListener('visibilitychange', () => sfx.suspend(document.hidden));
@@ -2091,7 +2100,7 @@ function lobbyAutopilot(t) {
   const tx = Math.sin(t * 0.21) * 11, tz = Math.sin(t * 0.42) * 7 - 2;
   const want = Math.atan2(tx - me.x, tz - me.z);
   input.steer = clamp(-wrapA(want - me.yaw) * 1.6, -0.9, 0.9);
-  input.throttle = -0.5; input.carve = false; input.jumpQ = false;
+  input.throttle = -0.9; input.carve = false; input.jumpQ = false;
 }
 function resize() {
   renderer.setSize(innerWidth, innerHeight);
