@@ -1446,6 +1446,8 @@ function onNewCells(n) {
   if (state === 'play') {
     crysAcc += n * 0.05;                       // 20칸마다 눈결정 1개
     if (crysAcc >= 1) { const c = Math.floor(crysAcc); crysAcc -= c; addCrystals(c); }
+    PROG.cells += n; cellsAcc += n;            // 개척 칸은 즉시 누적 (라운드 중 나가도 기록 유지)
+    if (cellsAcc >= 20) { cellsAcc = 0; saveProg(); updateRec(); }
     if (me.carving) missionStep('carve', n);
   }
 }
@@ -1716,7 +1718,6 @@ function onMsg(m) {
       gridDirty = true; maskAnimating = true; meltRate = 1.6;
       for (const L of LM) L.active = false;
       clearTrails(); pending.clear();
-      if (state === 'play' && me.cells > 0) { PROG.cells += me.cells; saveProg(); updateRec(); }
       resetStats(); resetMissions(); crysAcc = 0;
       roundEndAt = m.rem ? now + m.rem : 0;
       $('ceremony').classList.add('hidden'); ceremonyT = 0;
@@ -1849,7 +1850,7 @@ const MISSIONS = [
   { id: 'finish', goal: 1, label: '❄ 설원 완주', reward: 20 },
 ];
 let mission = { trick: 0, carve: 0, finish: 0 };
-let crysAcc = 0;
+let crysAcc = 0, cellsAcc = 0;
 function fmtNum(n) { return n >= 10000 ? (n / 1000).toFixed(1) + 'k' : String(n); }
 function updateRec() {
   $('recRuns').textContent = PROG.runs;
