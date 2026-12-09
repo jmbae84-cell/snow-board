@@ -172,33 +172,33 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
   #speed{left:calc(10px + env(safe-area-inset-left));bottom:auto;top:calc(104px + env(safe-area-inset-top));min-width:0;padding:4px 8px 5px;text-align:left;border-radius:11px}
   #spdNum{font-size:19px}#speed span{font-size:8px}
   #spdBar{margin-top:3px;height:3px}
-  #ctx{bottom:calc(178px + env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}
-  .cx{padding:9px 13px;font-size:12.5px}
-  .cx.sm{padding:9px 11px}
-  #bottom{right:calc(14px + env(safe-area-inset-right));bottom:calc(120px + env(safe-area-inset-bottom));width:162px}
+  #ctx{bottom:calc(154px + env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}
+  .cx{padding:8px 12px;font-size:12px}
+  .cx.sm{padding:8px 10px}
+  #bottom{right:calc(14px + env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));width:150px}
   #combo{font-size:15px;height:19px}
   #boost{height:12px}
   #boostTxt{font-size:8.5px;letter-spacing:.05em}
 }
 
-/* ---------- 터치 조작 (좌/우 분할 조향 패드) ---------- */
+/* ---------- 터치 조작 (하단 모서리에 낮게 붙은 슬림 버튼) ---------- */
 #touch{position:fixed;inset:0;z-index:11;pointer-events:none}
-#steerWrap{position:absolute;left:calc(10px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));width:42%;pointer-events:none}
-#steerHint{font-size:10px;font-weight:700;letter-spacing:.02em;opacity:.62;text-align:center;margin-bottom:5px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-#steerPad{position:relative;height:92px;display:flex;border-radius:26px;overflow:hidden;pointer-events:auto;touch-action:none;
-  background:rgba(13,17,25,.42);border:2px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
-#steerPad .half{flex:1;display:grid;place-items:center;font-size:24px;color:#fff;opacity:.45;transition:background .1s,opacity .1s,transform .1s}
-#steerPad .half.on{opacity:1;background:rgba(191,230,255,.26)}
-#steerPad .half.on.l{background:rgba(127,211,255,.34)}
-#steerPad .half.on.r{background:rgba(217,255,122,.3)}
+#steerWrap{position:absolute;left:calc(10px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));width:122px;pointer-events:none}
+#steerHint{display:none}
+#steerPad{position:relative;height:52px;display:flex;gap:7px;pointer-events:auto;touch-action:none;background:none;border:0}
+#steerPad .half{flex:1;display:grid;place-items:center;font-size:19px;color:#fff;opacity:.78;border-radius:15px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  box-shadow:0 4px 14px rgba(0,0,0,.2);transition:background .1s,opacity .1s,transform .1s}
+#steerPad .half.on{opacity:1;background:rgba(191,230,255,.34)}
+#steerPad .half.on.l{background:rgba(127,211,255,.4)}
+#steerPad .half.on.r{background:rgba(217,255,122,.36)}
 #steerPad .half.down{transform:scale(.96)}
-#steerPad .mid{width:1px;background:rgba(255,255,255,.16);flex:none}
-#steerKnob{position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 3px 12px rgba(0,0,0,.4);transition:opacity .15s;pointer-events:none}
-#steerKnob.on{opacity:.92}
-.tbtn{position:absolute;pointer-events:auto;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#0e141c;touch-action:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}
-#btnJump{right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:92px;height:92px;background:rgba(255,255,255,.92);font-size:16px}
+#steerPad .mid{display:none}
+#steerKnob{display:none}
+.tbtn{position:absolute;pointer-events:auto;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#0e141c;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+#btnJump{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:62px;height:62px;background:rgba(255,255,255,.9);font-size:13px}
 #btnJump.boost{background:linear-gradient(135deg,#d9ff7a,#7fd3ff);animation:pulse .6s infinite alternate}
-#btnCarve{right:calc(114px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));width:70px;height:70px;background:rgba(191,230,255,.9);font-size:14px}
+#btnCarve{right:calc(84px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:52px;height:52px;background:rgba(191,230,255,.88);font-size:12px}
 .tbtn:active,.tbtn.down{transform:scale(.92);filter:brightness(1.1)}
 
 /* ---------- 로비 누적 기록 ---------- */
@@ -486,9 +486,9 @@ scene.add(sunLight);
 
 /* 환경 팔레트: 비 오는 흙 ↔ 맑은 설원 (라운드 테마별로 설원 색이 바뀝니다) */
 const ENV = {
-  rain:  { top: hex3('#232a37'), hor: hex3('#56606b'), fog: hex3('#4d555f'), fogD: 0.021, cloud: 0.97, cloudC: hex3('#383d45'), sun: 0.0,
-           hemiS: hex3('#707b89'), hemiG: hex3('#2c2521'), hemiK: 2.1, sunC: hex3('#8a939e'), sunK: 0.35,
-           amb: [0.42, 0.46, 0.52], ambG: [0.2, 0.18, 0.17], sunL: [0.16, 0.17, 0.19] },
+  rain:  { top: hex3('#7d95b3'), hor: hex3('#dbe9f6'), fog: hex3('#c6d8e8'), fogD: 0.0105, cloud: 0.6, cloudC: hex3('#f0f6fc'), sun: 0.32,
+           hemiS: hex3('#e8f2ff'), hemiG: hex3('#aab6c4'), hemiK: 2.7, sunC: hex3('#fff7ec'), sunK: 1.15,
+           amb: [0.62, 0.68, 0.78], ambG: [0.42, 0.41, 0.42], sunL: [0.52, 0.52, 0.5] },
 };
 const THEMES = [
   { k: 'day', n: '☀️ 맑은 설원',
@@ -642,11 +642,13 @@ const treeCaps = (() => {
     tries++;
     const x = lerp(-80, 80, r()), z = lerp(-172, 178, r());
     let dmin = 1e9; for (let l = 0; l < 4; l++) dmin = Math.min(dmin, Math.abs(x - laneCX(l, z)));
-    if (z > Z_TOP - 4 && z < Z_BOT + 2 && dmin < HW + 2.6) continue;           // 코스 위 X
+    if (z > Z_TOP - 4 && z < Z_BOT + 2 && dmin < HW + 2.4) continue;           // 코스 위 X
     if (z > Z_TOP - 4 && z < Z_BOT && Math.abs(x) < 3.5) continue;            // 리프트 라인 X
     if (z >= Z_BOT - 4 && z < Z_BOT + 46 && Math.abs(x) < 54) continue;       // 베이스 광장 X
     if (z <= Z_TOP + 2 && z > Z_TOP - 20 && Math.abs(x) < 58) continue;        // 정상 출발 광장 X
-    const s = lerp(0.9, 1.75, r());
+    // 카메라가 지나는 통행로(코스 폭 + 좌우 여유)에는 키 큰 나무를 두지 않음 — 시야 가림 방지
+    const nearCam = z > Z_TOP - 8 && z < Z_BOT + 6 && dmin < HW + 6.4;
+    const s = nearCam ? lerp(0.4, 0.52, r()) : lerp(0.9, 1.6, r());
     mats.push(new THREE.Matrix4().compose(new THREE.Vector3(x, getTerrainY(x, z) - 0.2, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, r() * 6, 0)), new THREE.Vector3(s, s * lerp(0.9, 1.25, r()), s)));
   }
   const trees = new THREE.InstancedMesh(treeGeo, flatMat, mats.length);
@@ -686,10 +688,10 @@ function trailSeg(x0, z0, x1, z1, eq, carving, yaw, style) {
   if (style === 1) col = `hsla(${(performance.now() * 0.09 + (z1 - GZ0) * 6) % 360}, 95%, 62%, ${a})`;
   else if (style === 2) col = `hsla(${340 + Math.sin(z1 * 0.3) * 10}, 90%, 78%, ${a})`;
   else if (style === 3) col = `hsla(${46 + Math.sin(z1) * 6}, 100%, 66%, ${a})`;
-  else col = `rgba(255,255,255,${carving ? 0.6 : 0.34})`;
+  else col = `rgba(255,255,255,${carving ? 0.82 : 0.5})`;
   tctx.strokeStyle = col;
   if (eq === 'board') {
-    tctx.lineWidth = carving ? 4.6 : 3.2;
+    tctx.lineWidth = carving ? 5.0 : 3.5;
     tctx.beginPath(); tctx.moveTo(X(x0), Y(z0)); tctx.lineTo(X(x1), Y(z1)); tctx.stroke();
   } else {
     const ox = -Math.cos(yaw) * 0.24, oz = Math.sin(yaw) * 0.24;
@@ -739,11 +741,11 @@ const groundMat = new THREE.ShaderMaterial({
 
     // --- 젖은 흙 ---
     float n2 = fbm(p*0.33+3.);
-    vec3 dirt = mix(vec3(0.19,0.12,0.075), vec3(0.33,0.22,0.13), n2);
-    dirt *= 0.8 + 0.38*noise(p*4.3);
+    vec3 dirt = mix(vec3(0.40,0.31,0.23), vec3(0.62,0.50,0.37), n2);
+    dirt *= 0.84 + 0.3*noise(p*4.3);
     float pb = step(0.94, hash(floor(p*6.)));
-    dirt = mix(dirt, vec3(0.40,0.37,0.33), pb*0.45);
-    dirt *= 0.78;
+    dirt = mix(dirt, vec3(0.62,0.58,0.53), pb*0.45);
+    dirt *= 0.94;
 
     float pud = 0.;
     if (snow < 0.985 && inR > 0.01) {
@@ -784,7 +786,7 @@ const groundMat = new THREE.ShaderMaterial({
     if (uTeam > 0.5) sc = mix(uTintA, uTintB, m.g);
     float sn = noise(p*2.4);
     vec3 snowLit = sc*(amb*0.95 + uSunCol*(0.25 + 0.6*dif))*(0.94 + 0.07*sn);
-    snowLit = max(snowLit, sc*0.66);
+    snowLit = max(snowLit, sc*0.8);
     snowLit = mix(snowLit, snowLit*vec3(0.74,0.84,0.98), tr*0.7*(1.-tint));
     snowLit = mix(snowLit, trc*1.15, tint*0.85);
     vec2 sp = floor(p*24.);
@@ -2214,13 +2216,14 @@ function updateCamera(dt, t) {
     cam.look.lerp(_lv, 1 - Math.exp(-dt * 8));
   } else {
     cam.yaw += wrapA(me.yaw - cam.yaw) * (1 - Math.exp(-dt * 3.8));
-    const dist = 6.4 + me.speed * 0.05, hgt = 1.9 + me.speed * 0.012;
     const sx = Math.sin(cam.yaw), cz = Math.cos(cam.yaw);
+    // 라이더 뒤·위로 빠진 3인칭: 라이더는 화면 아래 1/3, 위쪽은 내리막·능선·하늘이 넓게 펼쳐짐
+    const dist = 8.8 + me.speed * 0.03, hgt = 3.4 + me.speed * 0.01;
     _tv.set(me.x - sx * dist, 0, me.z - cz * dist);
-    _tv.y = Math.max(me.y + hgt, G(_tv.x, _tv.z) + 1.25);
+    _tv.y = Math.max(me.y + hgt, G(_tv.x, _tv.z) + 2.9);
     cam.pos.lerp(_tv, 1 - Math.exp(-dt * 7));
-    const ax = me.x + sx * 9, az = me.z + cz * 9;
-    _lv.set(ax, Math.max(G(ax, az) + 1.3, me.y - 3.2) + me.speed * 0.015, az);
+    const ax = me.x + sx * 15, az = me.z + cz * 15;                 // 시선은 내리막 15m 앞 너머
+    _lv.set(ax, Math.max(G(ax, az) + 2.0, me.y + 2.2), az);
     cam.look.lerp(_lv, 1 - Math.exp(-dt * 9));
   }
   camera.position.copy(cam.pos);
@@ -2229,7 +2232,7 @@ function updateCamera(dt, t) {
     const s = cam.shake * 0.5; camera.position.x += rand(-s, s); camera.position.y += rand(-s, s); camera.position.z += rand(-s, s);
   }
   camera.lookAt(cam.look);
-  const fovT = state === 'lobby' ? 52 : 66 + (me.boost > 0 ? 12 : 0) + me.speed * 0.25;
+  const fovT = state === 'lobby' ? 52 : 66 + (me.boost > 0 ? 8 : 0) + me.speed * 0.18;
   cam.fov += (fovT - cam.fov) * Math.min(1, dt * 4);
   if (Math.abs(camera.fov - cam.fov) > 0.05) { camera.fov = cam.fov; camera.updateProjectionMatrix(); updatePointScale(); }
   rainU.uCam.value.copy(camera.position); snowU.uCam.value.copy(camera.position);
@@ -2237,10 +2240,11 @@ function updateCamera(dt, t) {
 }
 function camSnap() {
   cam.yaw = me.yaw;
-  const dist = 6.4;
-  cam.pos.set(me.x - Math.sin(cam.yaw) * dist, Math.max(me.y + 1.9, G(me.x - Math.sin(cam.yaw) * dist, me.z - Math.cos(cam.yaw) * dist) + 1.25), me.z - Math.cos(cam.yaw) * dist);
-  const ax = me.x + Math.sin(cam.yaw) * 9, az = me.z + Math.cos(cam.yaw) * 9;
-  cam.look.set(ax, G(ax, az) + 1.3, az);
+  const dist = 8.8;
+  const sx = Math.sin(cam.yaw), cz = Math.cos(cam.yaw);
+  cam.pos.set(me.x - sx * dist, Math.max(me.y + 3.4, G(me.x - sx * dist, me.z - cz * dist) + 2.9), me.z - cz * dist);
+  const ax = me.x + sx * 15, az = me.z + cz * 15;
+  cam.look.set(ax, Math.max(G(ax, az) + 2.0, me.y + 2.2), az);
 }
 function applyViewOffset() {
   const w = innerWidth, h = innerHeight;
