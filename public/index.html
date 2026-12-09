@@ -153,7 +153,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 @media (max-width:760px){
   #speed{left:calc(12px + env(safe-area-inset-left));bottom:auto;top:calc(200px + env(safe-area-inset-top));min-width:92px;padding:5px 10px 7px;text-align:left;border-radius:14px}
   #spdNum{font-size:24px}#speed span{font-size:9px}
-  #missions{left:calc(12px + env(safe-area-inset-left));top:auto;bottom:calc(118px + env(safe-area-inset-bottom));gap:4px}
+  #missions{left:calc(12px + env(safe-area-inset-left));top:auto;bottom:calc(130px + env(safe-area-inset-bottom));gap:4px}
   .ms{font-size:10px;padding:4px 8px;gap:5px}
   .ms i{min-width:22px}
   #rec{left:50%;transform:translateX(-50%);top:calc(84px + env(safe-area-inset-top));gap:7px;padding:5px 10px;font-size:10.5px;white-space:nowrap}
@@ -1764,7 +1764,7 @@ const _tv = new THREE.Vector3(), _lv = new THREE.Vector3();
 function updateCamera(dt, t) {
   if (state === 'lobby') {
     const ang = me.yaw + (DBG_ANG === null ? 0.75 : DBG_ANG) + Math.sin(t * 0.13) * 0.16;
-    const d = innerWidth > 760 ? 7.6 : 8.2;
+    const d = innerWidth > 760 ? 7.6 : 7.4;
     _tv.set(me.x + Math.sin(ang) * d, 0, me.z + Math.cos(ang) * d);
     _tv.y = Math.max(G(_tv.x, _tv.z) + 1.15, me.y + 1.25);
     cam.pos.lerp(_tv, 1 - Math.exp(-dt * 6.5));
