@@ -44,6 +44,7 @@ let aiOn = true;
 let lastModeChange = 0;
 let ceremonyTimer = null;
 let emptySince = Date.now();
+let themeIdx = 0;                   // 라운드마다 도는 슬로프 분위기
 let deltas = [];
 let nextId = 1;
 const players = new Map();
@@ -60,11 +61,13 @@ function sanOutfit(o) {
   o = o && typeof o === 'object' ? o : {};
   return {
     e: o.e === 'ski' ? 'ski' : 'board',
-    d: clampInt(o.d, 0, 3),
-    s: clampInt(o.s, 0, 5),
+    c: clampInt(o.c, 0, 3),   // 마스코트: 0 펭귄 · 1 북극곰 · 2 흰여우 · 3 고양이
+    d: clampInt(o.d, 0, 4),   // 4 = 골드 크롬 데크(스페셜)
+    s: clampInt(o.s, 0, 6),   // 6 = 사이버 네온 슈트(스페셜)
     g: clampInt(o.g, 0, 3),
     h: clampInt(o.h, 0, 2),
     f: clampInt(o.f, 0, 3),
+    t: clampInt(o.t, 0, 1),   // 1 = 무지개 눈 트랙(스페셜)
   };
 }
 function sanNick(n) {
@@ -134,9 +137,11 @@ function newRound(reason) {
   grid.fill(0);
   deltas = [];
   phase = 'play';
+  // 판이 새로 깔릴 때만 슬로프 분위기를 다음 테마로 넘긴다 (0 일반 · 1 야간 네온 · 2 황금 노을)
+  if (reason === 'reset') themeIdx = (themeIdx + 1) % 3;
   roundEnd = mode === 'team' ? Date.now() + TEAM_ROUND_MS : 0;
   for (const p of players.values()) { p.cells = 0; p.combo = 0; p.curCombo = 0; }
-  broadcast({ t: 'round', mode, rem: roundEnd ? roundEnd - Date.now() : 0, teams: [...players.values()].map(p => [p.id, p.team]), reason: reason || '' });
+  broadcast({ t: 'round', mode, rem: roundEnd ? roundEnd - Date.now() : 0, teams: [...players.values()].map(p => [p.id, p.team]), reason: reason || '', theme: themeIdx });
 }
 
 function startCeremony() {
@@ -161,7 +166,7 @@ function startCeremony() {
 
 // ---- AI 라이더 ----
 function randomOutfit() {
-  return sanOutfit({ e: Math.random() < 0.5 ? 'board' : 'ski', d: Math.random() * 4, s: Math.random() * 6, g: Math.random() * 4, h: Math.random() * 3, f: Math.random() * 4 });
+  return sanOutfit({ e: Math.random() < 0.5 ? 'board' : 'ski', c: Math.random() * 4, d: Math.random() * 4, s: Math.random() * 6, g: Math.random() * 4, h: Math.random() * 3, f: Math.random() * 4 });
 }
 function addBot() {
   const used = new Set([...players.values()].map(p => p.nick));
@@ -262,7 +267,7 @@ wss.on('connection', (ws) => {
       ws.player = np;
       ws.joined = true;
       send(ws, {
-        t: 'welcome', id: np.id, mode, phase, ai: aiOn,
+        t: 'welcome', id: np.id, mode, phase, ai: aiOn, theme: themeIdx,
         rem: roundEnd ? Math.max(0, roundEnd - Date.now()) : 0,
         grid: Array.from(grid).join(''),
         players: [...players.values()].map(publicInfo),
