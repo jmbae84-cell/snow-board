@@ -1,7 +1,7 @@
 {
   "name": "snow-board",
   "version": "1.0.0",
-  "description": "Snow Board - 비 온 흙바닥을 함께 하얀 설원으로 바꾸는 3D 실시간 멀티플레이 웹 게임",
+  "description": "Snow Board v3 - 비 오는 날 내리막을 달려 판타지 설원을 100% 개장하는 3D 실시간 멀티플레이 웹 게임",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
