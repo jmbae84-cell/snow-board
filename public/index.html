@@ -123,13 +123,13 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
   #progPct{font-size:13.5px}
   #progBar{height:6px}
   #timer{display:none}
-  #tl{top:calc(88px + env(safe-area-inset-top));gap:5px}
+  #tl{top:calc(102px + env(safe-area-inset-top));gap:5px}
   #mini{width:64px;height:64px}
   #bottom{right:calc(14px + env(safe-area-inset-right));bottom:calc(120px + env(safe-area-inset-bottom));width:162px}
   #combo{font-size:15px;height:19px}
   #boost{height:12px}
   #boostTxt{font-size:8.5px;letter-spacing:.05em}
-  #trick{top:20%}
+  #trick{top:calc(214px + env(safe-area-inset-top))}
   #trick b{font-size:27px}
   #trick span{font-size:11.5px}
   .toast{font-size:11.5px;padding:6px 11px}
@@ -1961,11 +1961,11 @@ function drawMini() {
     d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
   }
   offCtx.putImageData(offImg, 0, 0);
-  const W = mini.width, VIEW = 42, S = W / VIEW;
+  const W = mini.width, S = W / 56;
   mctx.setTransform(1, 0, 0, 1, 0, 0); mctx.clearRect(0, 0, W, W);
   mctx.save(); mctx.beginPath(); mctx.arc(W / 2, W / 2, W / 2 - 1, 0, 7); mctx.clip();
   mctx.translate(W / 2, W / 2); mctx.rotate(cam.yaw); mctx.scale(S, S); mctx.translate(me.x, me.z);
-  mctx.imageSmoothingEnabled = false; mctx.drawImage(offCv, me.x - VIEW / 2, me.z - VIEW / 2, VIEW, VIEW);
+  mctx.imageSmoothingEnabled = false; mctx.drawImage(offCv, -32, -32, 64, 64);
   for (const L of LM) { mctx.fillStyle = L.active ? '#ffe27a' : '#6a5a4a'; mctx.fillRect(-L.x - 0.9, -L.z - 0.9, 1.8, 1.8); }
   for (const r of remotes.values()) { mctx.fillStyle = mode === 'team' ? TEAM[r.info.team || 0].c : (r.info.bot ? '#9fb3c8' : '#7fd3ff'); mctx.beginPath(); mctx.arc(-r.st.x, -r.st.z, 1.5, 0, 7); mctx.fill(); }
   mctx.restore();
