@@ -411,10 +411,20 @@ function buildPal(p) {
 }
 let themeIdx = 0;
 let CLEAR = buildPal(THEMES[0].p);
+let RAIN = ENV.rain;
 function setTheme(i) {
   if (DBG_THEME !== null) i = DBG_THEME;
   themeIdx = ((i | 0) % THEMES.length + THEMES.length) % THEMES.length;
   CLEAR = buildPal(THEMES[themeIdx].p);
+  // 비 오는 초반에도 테마 기운이 보이도록 흐린 날 팔레트를 테마 쪽으로 살짝 섞음
+  const A = ENV.rain, B = CLEAR;
+  RAIN = {
+    top: mix3(A.top, B.top, 0.38), hor: mix3(A.hor, B.hor, 0.38), fog: mix3(A.fog, B.fog, 0.38),
+    fogD: lerp(A.fogD, B.fogD, 0.25), cloud: lerp(A.cloud, B.cloud, 0.3), cloudC: mix3(A.cloudC, B.cloudC, 0.32), sun: lerp(A.sun, B.sun, 0.12),
+    hemiS: mix3(A.hemiS, B.hemiS, 0.38), hemiG: mix3(A.hemiG, B.hemiG, 0.32), hemiK: lerp(A.hemiK, B.hemiK, 0.3),
+    sunC: mix3(A.sunC, B.sunC, 0.38), sunK: lerp(A.sunK, B.sunK, 0.3),
+    amb: mix3(A.amb, B.amb, 0.38), ambG: mix3(A.ambG, B.ambG, 0.32), sunL: mix3(A.sunL, B.sunL, 0.38),
+  };
 }
 
 /* =========================================================
@@ -1200,6 +1210,10 @@ class Rider {
     this.leanG.rotation.z = s.lean;
     this.leanG.position.y = -Math.abs(s.lean) * 0.09 - (s.fl & 2 ? 0.04 : 0);
     this.spinG.rotation.y = s.spin;
+    // 공중에서는 다리를 굽힌 그랩 포즈로 움츠림
+    const air = clamp((s.h - 0.1) * 0.9, 0, 1);
+    this.spinG.scale.set(1 - air * 0.06, 1 - air * 0.14, 1 - air * 0.06);
+    this.spinG.position.y = air * 0.12;
     this.body.scale.y = 1 - Math.min(0.12, Math.abs(s.lean) * 0.14);
     if (this.aura) {
       this.aura.material.opacity = this.rainbow ? 0.35 + Math.sin(t * 5 + this.phase) * 0.12 : 0;
@@ -1742,7 +1756,7 @@ const _sky = new THREE.Color();
 function updateEnv(dt, t) {
   covEnv += (coverage - covEnv) * Math.min(1, dt * 0.8);
   const k = smooth(0, 1, Math.pow(covEnv, 0.85));
-  const A = ENV.rain, B = CLEAR;
+  const A = RAIN, B = CLEAR;
   const top = mix3(A.top, B.top, k), hor = mix3(A.hor, B.hor, k), fog = mix3(A.fog, B.fog, k);
   skyU.uTop.value.set(...top); skyU.uHor.value.set(...hor); skyU.uCloud.value = lerp(A.cloud, B.cloud, k);
   skyU.uCloudC.value.set(...mix3(A.cloudC, B.cloudC, k)); skyU.uSun.value = lerp(A.sun, B.sun, k); skyU.uTime.value = t;
