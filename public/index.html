@@ -271,7 +271,9 @@ import * as THREE from 'three';
    0. 상수 & 유틸
    ========================================================= */
 const N = 32, CELL = 2, HALF = 32, CELLS = N * N;
-const isTouch = matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+const QS = new URLSearchParams(location.search);
+const isTouch = QS.has('touch') || matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+const DBG_ANG = QS.has('a') ? parseFloat(QS.get('a')) : null;   // QA: 로비 카메라 각도 고정
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -1005,7 +1007,6 @@ function getRiderGeo(o) {
   const L = [];    // 데크 · 다리
   const UB = [];   // 상체
   const HD = [];   // 머리 · 모자
-
   /* ---------- 데크 / 스키 ---------- */
   if (isBoard) {
     P(L, cap(0.2, 0.98, 5, 14), deckC, 0, 0.135, 0, Math.PI / 2, 0, 0, 1, 1, 0.33);
@@ -1042,84 +1043,84 @@ function getRiderGeo(o) {
   }
 
   /* ---------- 골반 · 오버핏 패딩 상체 ---------- */
-  P(L, sph(0.235, 12, 9), suit.bot, 0, 0.94, 0, 0, 0, 0, 1.15, 0.66, 1.16);
+  P(L, sph(0.245, 12, 9), suit.bot, 0, 0.93, 0, 0, 0, 0, 1.18, 0.68, 1.2);
   const puff = (y, sx, sy, sz, col) => P(UB, sph(0.3, 14, 10), col, 0, y, 0, 0, 0, 0, sx, sy, sz);
-  puff(1.02, 1.05, 0.38, 1.0, suit.top);
-  puff(1.16, 1.11, 0.45, 1.09, suit.top);
-  puff(1.31, 1.08, 0.43, 1.05, suit.top);
-  puff(1.44, 0.98, 0.33, 0.93, suit.top);
-  if (suit.acc2) puff(1.235, 1.105, 0.2, 1.085, suit.acc2);  // 배색 라인
-  P(UB, cyl(0.322, 0.334, 0.08, 18), trim, 0, 1.0, 0, 0, 0, 0, 1, 1, 1.06);
-  P(UB, box(0.05, 0.5, 0.06), '#eef3f9', 0, 1.24, 0.305);
-  P(UB, box(0.062, 0.075, 0.07), trim, 0, 1.475, 0.3);
-  P(UB, new THREE.TorusGeometry(0.185, 0.052, 8, 18), trim, 0, 1.55, 0, Math.PI / 2, 0, 0);
-  P(UB, cyl(0.198, 0.176, 0.15, 16), trim, 0, 1.61, -0.02);
-  P(UB, sph(0.225, 12, 9), suit.top, 0, 1.45, -0.235, 0, 0, 0, 1.15, 0.95, 0.78);
-  P(UB, sph(0.165, 10, 8), trim, 0, 1.53, -0.2, 0, 0, 0, 1.05, 0.9, 0.7);
-  for (const s of [-1, 1]) P(UB, sph(0.155, 10, 8), suit.top, 0.215 * s, 1.42, 0, 0, 0, 0, 1.05, 0.95, 1.05);
+  puff(1.0, 1.06, 0.36, 1.02, suit.top);
+  puff(1.13, 1.1, 0.42, 1.08, suit.top);
+  puff(1.26, 1.05, 0.4, 1.02, suit.top);
+  puff(1.37, 0.95, 0.3, 0.9, suit.top);
+  if (suit.acc2) puff(1.195, 1.095, 0.19, 1.075, suit.acc2);  // 배색 라인
+  P(UB, cyl(0.318, 0.33, 0.08, 18), trim, 0, 0.98, 0, 0, 0, 0, 1, 1, 1.08);
+  P(UB, box(0.05, 0.46, 0.06), '#eef3f9', 0, 1.16, 0.3);
+  P(UB, box(0.062, 0.075, 0.07), trim, 0, 1.38, 0.295);
+  P(UB, new THREE.TorusGeometry(0.19, 0.055, 8, 18), trim, 0, 1.46, 0, Math.PI / 2, 0, 0);
+  P(UB, cyl(0.2, 0.178, 0.16, 16), trim, 0, 1.53, -0.02);
+  P(UB, sph(0.235, 12, 9), suit.top, 0, 1.38, -0.245, 0, 0, 0, 1.15, 0.95, 0.8);
+  P(UB, sph(0.17, 10, 8), trim, 0, 1.46, -0.21, 0, 0, 0, 1.05, 0.9, 0.7);
+  for (const s of [-1, 1]) P(UB, sph(0.165, 10, 8), suit.top, 0.225 * s, 1.35, 0, 0, 0, 0, 1.05, 0.95, 1.05);
   const arm = (pts, r) => { for (let i = 0; i < pts.length - 1; i++) limb(UB, pts[i], pts[i + 1], r, suit.top); };
-  arm([[0.22, 1.43, 0.02], [0.44, 1.3, 0.12], [0.56, 1.14, 0.18]], 0.098);
-  arm([[-0.22, 1.43, -0.02], [-0.48, 1.37, -0.06], [-0.62, 1.28, -0.1]], 0.098);
-  P(UB, sph(0.1, 9, 7), suit.top, 0.44, 1.3, 0.12);
-  P(UB, sph(0.1, 9, 7), suit.top, -0.48, 1.37, -0.06);
-  P(UB, sph(0.1, 9, 7), gloveC, 0.578, 1.11, 0.2);
-  P(UB, sph(0.1, 9, 7), gloveC, -0.632, 1.26, -0.1);
-  P(UB, cyl(0.098, 0.098, 0.06, 10), trim, 0.545, 1.155, 0.186, 0.35, 0, -0.5);
-  P(UB, cyl(0.098, 0.098, 0.06, 10), trim, -0.6, 1.285, -0.096, 0.35, 0, 0.5);
+  arm([[0.23, 1.36, 0.02], [0.46, 1.24, 0.16], [0.6, 1.08, 0.26]], 0.1);
+  arm([[-0.23, 1.36, -0.02], [-0.5, 1.3, -0.12], [-0.66, 1.2, -0.2]], 0.1);
+  P(UB, sph(0.105, 9, 7), suit.top, 0.46, 1.24, 0.16);
+  P(UB, sph(0.105, 9, 7), suit.top, -0.5, 1.3, -0.12);
+  P(UB, sph(0.105, 9, 7), gloveC, 0.62, 1.05, 0.28);
+  P(UB, sph(0.105, 9, 7), gloveC, -0.68, 1.18, -0.21);
+  P(UB, cyl(0.1, 0.1, 0.06, 10), trim, 0.585, 1.095, 0.256, 0.4, 0, -0.5);
+  P(UB, cyl(0.1, 0.1, 0.06, 10), trim, -0.645, 1.205, -0.2, 0.3, 0, 0.5);
 
   /* ---------- 마스코트 머리 ---------- */
-  const hy = 1.78, hz = 0.03;
-  P(HD, sph(0.3, 16, 13), ch.fur, 0, hy, hz, 0, 0, 0, 1, 0.97, 1.03);
-  P(HD, sph(0.29, 14, 12), ch.face, 0, hy - 0.035, hz + 0.055, 0, 0, 0, 0.9, 0.86, 0.96);
-  for (const s of [-1, 1]) P(HD, sph(0.075, 8, 6), ch.blush, 0.158 * s, hy - 0.075, hz + 0.275, 0, 0, 0, 1, 0.72, 0.45);
+  const hy = 1.73, hz = 0.03;
+  P(HD, sph(0.335, 16, 13), ch.fur, 0, hy, hz, 0, 0, 0, 1, 0.96, 1.02);
+  P(HD, sph(0.325, 14, 12), ch.face, 0, hy - 0.04, hz + 0.06, 0, 0, 0, 0.9, 0.85, 0.95);
+  for (const s of [-1, 1]) P(HD, sph(0.082, 8, 6), ch.blush, 0.176 * s, hy - 0.085, hz + 0.3, 0, 0, 0, 1, 0.72, 0.45);
   for (const s of [-1, 1]) {
-    P(HD, sph(0.055, 10, 8), '#1a1c22', 0.1 * s, hy + 0.01, hz + 0.31);
-    P(HD, sph(0.019, 6, 5), '#ffffff', 0.116 * s, hy + 0.035, hz + 0.352);
+    P(HD, sph(0.06, 10, 8), '#1a1c22', 0.112 * s, hy + 0.01, hz + 0.335);
+    P(HD, sph(0.021, 6, 5), '#ffffff', 0.13 * s, hy + 0.038, hz + 0.38);
   }
   if (ch.beak) {
-    P(HD, new THREE.ConeGeometry(0.078, 0.2, 10), ch.beak, 0, hy - 0.05, hz + 0.37, Math.PI / 2, 0, 0);
-    P(HD, sph(0.045, 8, 6), ch.beak, 0, hy - 0.095, hz + 0.31, 0, 0, 0, 1, 0.8, 0.6);
+    P(HD, new THREE.ConeGeometry(0.085, 0.21, 10), ch.beak, 0, hy - 0.055, hz + 0.4, Math.PI / 2, 0, 0);
+    P(HD, sph(0.048, 8, 6), ch.beak, 0, hy - 0.1, hz + 0.34, 0, 0, 0, 1, 0.8, 0.6);
   } else {
-    P(HD, sph(0.058, 8, 6), ch.nose, 0, hy - 0.055, hz + 0.35, 0, 0, 0, 1.2, 0.85, 0.9);
+    P(HD, sph(0.062, 8, 6), ch.nose, 0, hy - 0.06, hz + 0.385, 0, 0, 0, 1.2, 0.85, 0.9);
   }
   if (ch.ear === 'round') {
     for (const s of [-1, 1]) {
-      P(HD, sph(0.095, 10, 8), ch.fur, 0.19 * s, hy + 0.235, hz - 0.03);
-      P(HD, sph(0.05, 8, 6), ch.blush, 0.196 * s, hy + 0.245, hz + 0.045, 0, 0, 0, 1, 1, 0.6);
+      P(HD, sph(0.1, 10, 8), ch.fur, 0.21 * s, hy + 0.255, hz - 0.03);
+      P(HD, sph(0.052, 8, 6), ch.blush, 0.216 * s, hy + 0.265, hz + 0.05, 0, 0, 0, 1, 1, 0.6);
     }
   } else if (ch.ear === 'point' || ch.ear === 'cat') {
     const pointy = ch.ear === 'point';
     for (const s of [-1, 1]) {
-      P(HD, new THREE.ConeGeometry(pointy ? 0.105 : 0.095, pointy ? 0.26 : 0.2, 8), ch.fur,
-        0.165 * s, hy + (pointy ? 0.28 : 0.25), hz - 0.02, 0, 0, -0.26 * s);
-      P(HD, new THREE.ConeGeometry(pointy ? 0.055 : 0.05, pointy ? 0.14 : 0.11, 6), ch.blush,
-        0.163 * s, hy + (pointy ? 0.27 : 0.24), hz + 0.07, 0, 0, -0.26 * s);
-      if (ch.tipc) P(HD, new THREE.ConeGeometry(0.042, 0.08, 6), ch.tipc, 0.19 * s, hy + 0.385, hz - 0.04, 0, 0, -0.26 * s);
+      P(HD, new THREE.ConeGeometry(pointy ? 0.11 : 0.1, pointy ? 0.28 : 0.21, 8), ch.fur,
+        0.18 * s, hy + (pointy ? 0.3 : 0.27), hz - 0.02, 0, 0, -0.26 * s);
+      P(HD, new THREE.ConeGeometry(pointy ? 0.058 : 0.052, pointy ? 0.15 : 0.12, 6), ch.blush,
+        0.178 * s, hy + (pointy ? 0.29 : 0.26), hz + 0.075, 0, 0, -0.26 * s);
+      if (ch.tipc) P(HD, new THREE.ConeGeometry(0.044, 0.085, 6), ch.tipc, 0.208 * s, hy + 0.415, hz - 0.04, 0, 0, -0.26 * s);
     }
   }
   /* 고글 (이마에 올린 모습) */
-  P(HD, cyl(0.312, 0.312, 0.085, 18, true), '#23262e', 0, hy + 0.115, hz, 0, 0, 0, 1, 1, 1.02);
-  P(HD, box(0.44, 0.145, 0.1), '#191c23', 0, hy + 0.135, hz + 0.19, -0.22, 0, 0);
-  P(HD, box(0.4, 0.105, 0.06), gogC, 0, hy + 0.14, hz + 0.237, -0.22, 0, 0);
-  P(HD, box(0.15, 0.032, 0.03), '#ffffff', -0.095, hy + 0.172, hz + 0.268, -0.22, 0, 0);
+  P(HD, cyl(0.346, 0.346, 0.085, 18, true), '#23262e', 0, hy + 0.16, hz, 0, 0, 0, 1, 1, 1.02);
+  P(HD, box(0.47, 0.15, 0.11), '#191c23', 0, hy + 0.155, hz + 0.2, -0.2, 0, 0);
+  P(HD, box(0.425, 0.11, 0.065), gogC, 0, hy + 0.16, hz + 0.252, -0.2, 0, 0);
+  P(HD, box(0.16, 0.034, 0.03), '#ffffff', -0.1, hy + 0.195, hz + 0.288, -0.2, 0, 0);
   /* 모자 */
   if (o.h === 0) {
-    P(HD, new THREE.SphereGeometry(0.318, 16, 9, 0, Math.PI * 2, 0, Math.PI * 0.56), trim, 0, hy + 0.055, hz, 0, 0, 0, 1, 1.12, 1.02);
-    P(HD, new THREE.TorusGeometry(0.3, 0.045, 8, 18), trim, 0, hy + 0.085, hz, Math.PI / 2, 0, 0, 1, 1, 1.03);
-    P(HD, sph(0.07, 8, 6), trim, 0, hy + 0.4, hz - 0.02);
+    P(HD, new THREE.SphereGeometry(0.335, 16, 9, 0, Math.PI * 2, 0, Math.PI * 0.55), trim, 0, hy + 0.115, hz, 0, 0, 0, 1, 1.1, 1.02);
+    P(HD, new THREE.TorusGeometry(0.315, 0.05, 8, 18), trim, 0, hy + 0.155, hz, Math.PI / 2, 0, 0, 1, 1, 1.03);
+    P(HD, sph(0.075, 8, 6), trim, 0, hy + 0.47, hz - 0.02);
   } else if (o.h === 1) {
-    P(HD, new THREE.SphereGeometry(0.34, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.52), '#2b3038', 0, hy + 0.02, hz, 0, 0, 0, 1, 1.06, 1.04);
-    P(HD, box(0.07, 0.05, 0.5), gogC, 0, hy + 0.3, hz - 0.02, 0.06, 0, 0);
-    for (const s of [-1, 1]) P(HD, sph(0.1, 8, 6), '#2b3038', 0.29 * s, hy - 0.03, hz, 0, 0, 0, 0.55, 1, 1);
+    P(HD, new THREE.SphereGeometry(0.355, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.53), '#2b3038', 0, hy + 0.08, hz, 0, 0, 0, 1, 1.05, 1.04);
+    P(HD, box(0.07, 0.05, 0.52), gogC, 0, hy + 0.36, hz - 0.02, 0.06, 0, 0);
+    for (const s of [-1, 1]) P(HD, sph(0.1, 8, 6), '#2b3038', 0.31 * s, hy - 0.04, hz, 0, 0, 0, 0.55, 1, 1);
   } else {
-    P(HD, new THREE.SphereGeometry(0.33, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.64), '#8b5a3c', 0, hy + 0.04, hz - 0.01, 0, 0, 0, 1, 1.08, 1.08);
+    P(HD, new THREE.SphereGeometry(0.355, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.64), '#8b5a3c', 0, hy + 0.09, hz - 0.01, 0, 0, 0, 1, 1.08, 1.08);
     for (const s of [-1, 1]) {
-      P(HD, sph(0.105, 10, 8), '#8b5a3c', 0.2 * s, hy + 0.3, hz - 0.04);
-      P(HD, sph(0.055, 8, 6), '#f0c8a8', 0.21 * s, hy + 0.31, hz + 0.03, 0, 0, 0, 1, 1, 0.6);
+      P(HD, sph(0.11, 10, 8), '#8b5a3c', 0.22 * s, hy + 0.36, hz - 0.04);
+      P(HD, sph(0.058, 8, 6), '#f0c8a8', 0.23 * s, hy + 0.37, hz + 0.03, 0, 0, 0, 1, 1, 0.6);
     }
   }
 
-  if (isBoard) { xformParts(UB, -1.18, 0.12, 1.0); xformParts(HD, -0.22, 0.06, 1.62); }
+  if (isBoard) { xformParts(UB, 1.18, 0.12, 1.0); xformParts(HD, 0.22, 0.06, 1.62); }
   const geo = mergeParts(L.concat(UB, HD));
   geo.userData.neckZ = hz;
   riderGeoCache.set(key, geo);
@@ -1760,7 +1761,7 @@ const cam = { yaw: 0, pos: new THREE.Vector3(0, 3, -12), look: new THREE.Vector3
 const _tv = new THREE.Vector3(), _lv = new THREE.Vector3();
 function updateCamera(dt, t) {
   if (state === 'lobby') {
-    const ang = me.yaw + 0.75 + Math.sin(t * 0.13) * 0.16;
+    const ang = me.yaw + (DBG_ANG === null ? 0.75 : DBG_ANG) + Math.sin(t * 0.13) * 0.16;
     const d = innerWidth > 760 ? 7.6 : 6.4;
     _tv.set(me.x + Math.sin(ang) * d, 0, me.z + Math.cos(ang) * d);
     _tv.y = Math.max(G(_tv.x, _tv.z) + 1.15, me.y + 1.25);
